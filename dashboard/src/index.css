@@ -1,8 +1,109 @@
+/* Layout */
+.container {
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.status-box {
+  background: #1e293b;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+.status-text {
+  color: #22c55e;
+  font-family: monospace;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* Card */
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.card-title {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.card-value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Colors */
+.blue { color: #60a5fa; }
+.purple { color: #a78bfa; }
+.red { color: #f87171; }
+.green { color: #4ade80; }
+
+/* Charts + Table section */
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.box {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  color: #94a3b8;
+  padding-bottom: 8px;
+}
+
+td {
+  padding: 8px 0;
+  border-top: 1px solid #334155;
+}
+
+.scroll {
+  max-height: 250px;
+  overflow-y: auto;
+}
 /* index.css */
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   background-color: #0f172a; /* dark background */
   color: white;
+<<<<<<< HEAD
 }
 
+=======
+}
+>>>>>>> dd348d090167a160147933acc357a96955efe3a0

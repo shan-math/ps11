@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const localRules = require('./rules.json');
 
 const app = express();
+
 app.use(express.json());
 
 // 1. Point explicitly to the directory where index.js is sitting
@@ -126,7 +127,31 @@ async function syncRulesFromCloud() {
         await client.close();
     }
 }
-
+// NEW ENDPOINT: Fetch logs from the "logs" collection only
+app.get('/api/dashboard-data', async (req, res) => {
+    const client = new MongoClient(MONGO_URI);
+    try {
+        await client.connect();
+        const database = client.db('fraud_db');
+        const logsCollection = database.collection('logs');
+        
+        const logs = await logsCollection
+            .find({})
+            .sort({ timestamp: -1 })
+            .limit(50)
+            .toArray();
+            
+        // SUCCESS LOG: Confirms data was found and sent
+        console.log(`✅ [DASHBOARD SYNC] Successfully fetched ${logs.length} logs from Atlas.`);
+        
+        res.status(200).json(logs);
+    } catch (error) {
+        console.error("❌ MongoDB Fetch Error:", error.message);
+        res.status(500).json({ error: "Failed to fetch logs from Atlas" });
+    } finally {
+        await client.close();
+    }
+});
 // 3. THE EDGE DETECTION ENDPOINT
 app.post('/process-transaction', async (req, res) => {
     const transaction = req.body;
