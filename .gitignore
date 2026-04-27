@@ -1,0 +1,29 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+typings/
+
+# Python environment
+venv/
+env/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs (React/Vite)
+dist/
+build/
+.vercel
+
+# IDE / System files
+.vscode/
+.idea/
+.DS_Store
+*.log
+npm-debug.log*
+
+# Database/Sensitive info
+# Even though you have the URI in index.js, it's good practice to keep it here
+credentials.json
+*.pem

@@ -1,0 +1,38 @@
+[
+  {
+    "conditions": {
+      "all": [
+        {
+          "fact": "amount",
+          "operator": "greaterThan",
+          "value": 50000
+        }
+      ]
+    },
+    "event": {
+      "type": "HIGH_VALUE_TRANSACTION",
+      "params": {
+        "message": "Transaction exceeds 50k. Triggering MFA.",
+        "action": "MFA_REQUIRED"
+      }
+    }
+  },
+  {
+    "conditions": {
+      "all": [
+        {
+          "fact": "isKnownMaliciousIP",
+          "operator": "equal",
+          "value": true
+        }
+      ]
+    },
+    "event": {
+      "type": "FRAUD_BLOCK",
+      "params": {
+        "message": "Source IP is blacklisted.",
+        "action": "BLOCK"
+      }
+    }
+  }
+]
