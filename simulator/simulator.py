@@ -5,8 +5,9 @@ import uuid
 
 # Define your branches (Regional Nodes)
 BRANCHES = [
-    {"name": "Chennai-Main", "url": "http://localhost:3000/process-transaction"},
-    {"name": "Bangalore-East", "url": "http://localhost:3001/process-transaction"}
+    {"name": "Chennai-Branch", "url": "http://10.220.5.168:3000/process-transaction"}, # Laptop 1
+    {"name": "Bangalore-Branch", "url": "http://10.220.5.124:3001/process-transaction"}, # Laptop 2 IP
+
 ]
 
 def generate_transaction(branch_name):
