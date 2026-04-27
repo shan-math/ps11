@@ -3,23 +3,29 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import axios from 'axios';
 import './App.css';
 
+// Inside App.jsx - Dashboard Component
 const Dashboard = () => {
   const [logs, setLogs] = useState([]);
+  
+  // Point to the FastAPI Cloud Brain which manages MongoDB logs
   const CLOUD_URL = "https://cloud-brain.onrender.com/logs";
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await axios.get(CLOUD_URL);
+        setLogs(res.data);
         setLogs(res.data.reverse());
       } catch (err) {
-        console.error("Cloud offline");
+        console.error("Cloud Brain connection failed:", err.message);
       }
     };
 
     const interval = setInterval(fetchData, 3000);
     return () => clearInterval(interval);
   }, []);
+
+  // ... rest of your return statement
 
   return (
     <div className="container">
