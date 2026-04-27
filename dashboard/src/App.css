@@ -1,42 +1,131 @@
-.App {
-  text-align: center;
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  margin-bottom: 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.status-box {
+  background: #1e293b;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
 }
 
-button {
-  font-size: calc(10px + 2vmin);
+.status-box p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
 }
+
+.status-text {
+  color: #4ade80 !important;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #334155;
+}
+
+.card-title {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.card-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.blue { color: #60a5fa; }
+.purple { color: #c084fc; }
+.red { color: #f87171; }
+.green { color: #4ade80; }
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .section { grid-template-columns: 1fr; }
+}
+
+.box {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid #334155;
+}
+
+.box h3 {
+  margin-top: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.scroll {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th {
+  text-align: left;
+  color: #64748b;
+  padding-bottom: 0.75rem;
+  position: sticky;
+  top: 0;
+  background: #1e293b;
+}
+
+td {
+  padding: 0.75rem 0;
+  border-top: 1px solid #334155;
+}
+
+tr:hover {
+  background: #1e293b;
+}
+
+.red { color: #f87171; font-weight: 600; }
+.green { color: #4ade80; font-weight: 600; }
