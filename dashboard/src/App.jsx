@@ -8,15 +8,14 @@ const Dashboard = () => {
   const [logs, setLogs] = useState([]);
   
   // Point to the FastAPI Cloud Brain which manages MongoDB logs
-  const CLOUD_URL = window.location.hostname === 'localhost' 
-    ? "http://localhost:8000/logs" 
-    : "https://cloud-brain.onrender.com/logs";
+  const CLOUD_URL = "https://cloud-brain.onrender.com/logs";
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await axios.get(CLOUD_URL);
         setLogs(res.data);
+        setLogs(res.data.reverse());
       } catch (err) {
         console.error("Cloud Brain connection failed:", err.message);
       }
