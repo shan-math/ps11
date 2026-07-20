@@ -30,7 +30,7 @@
             </div>
             <div>
                 <label class="block text-sm text-slate-400 mb-1">Source IP Address</label>
-                <input type="text" id="ip" value="10.0.0.1" class="w-full p-3 rounded bg-slate-700 border border-slate-600">
+                <input type="text" id="ip" value="192.0.0.0" class="w-full p-3 rounded bg-slate-700 border border-slate-600">
             </div>
             <button onclick="process()" id="btn-process" class="w-full bg-green-600 hover:bg-green-700 p-4 rounded font-bold text-lg transition">Execute Transaction</button>
         </div>
@@ -89,7 +89,7 @@
                     transactionId: "TX-" + Math.floor(Math.random()*9999),
                     amount: parseFloat(amount),
                     ip: ip,
-                    location: "Branch-A",
+                    location: "Branch-Chennai",
                     initiatedBy: loggedInEmail,
                     isKnownMaliciousIP: (ip === "10.0.0.66")
                 };
